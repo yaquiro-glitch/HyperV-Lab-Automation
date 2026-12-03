@@ -38,3 +38,7 @@ foreach ($VM in $ClientAndMember) {
 }
 
 Write-Host "Alle VMs wurden geordnet gestartet und sind einsatzbereit!" -ForegroundColor Green
+
+# 5. Statusübersicht anzeigen und Fenster offen halten
+Get-VM -Name $AllVMs | Format-Table Name, State, Uptime -AutoSize
+Read-Host -Prompt "Drücken Sie die Eingabetaste, um dieses Fenster zu schließen"
